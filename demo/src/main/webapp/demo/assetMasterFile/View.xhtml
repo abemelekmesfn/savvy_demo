@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="AssetMasterFileViewDlg" widgetVar="AssetMasterFileViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewAssetMasterFileTitle}">
+            <h:form id="AssetMasterFileViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{assetMasterFileController.selected != null}">
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_id}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.id}" title="#{bundle.ViewAssetMasterFileTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_companyNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.companyNumber}" title="#{bundle.ViewAssetMasterFileTitle_companyNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetItemNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetItemNumber}" title="#{bundle.ViewAssetMasterFileTitle_assetItemNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_unitOrTagNumberUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.unitOrTagNumberUdc}" title="#{bundle.ViewAssetMasterFileTitle_unitOrTagNumberUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_parentNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.parentNumber}" title="#{bundle.ViewAssetMasterFileTitle_parentNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_serialNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.serialNumber}" title="#{bundle.ViewAssetMasterFileTitle_serialNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_sequenceNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.sequenceNumber}" title="#{bundle.ViewAssetMasterFileTitle_sequenceNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_majorAccountingClassUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.majorAccountingClassUdc}" title="#{bundle.ViewAssetMasterFileTitle_majorAccountingClassUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_majorEquipmentClassUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.majorEquipmentClassUdc}" title="#{bundle.ViewAssetMasterFileTitle_majorEquipmentClassUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_manufacturerUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.manufacturerUdc}" title="#{bundle.ViewAssetMasterFileTitle_manufacturerUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_modelYearUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.modelYearUdc}" title="#{bundle.ViewAssetMasterFileTitle_modelYearUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_usageMilesOrHoursUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.usageMilesOrHoursUdc}" title="#{bundle.ViewAssetMasterFileTitle_usageMilesOrHoursUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode6}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode6}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode6}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode7}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode7}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode7}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode8}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode8}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode8}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode9}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode9}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode9}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode10}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode10}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode10}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode11}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode11}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode11}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode12}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode12}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode12}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode13}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode13}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode13}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode14}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode14}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode14}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode15}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode15}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode15}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode16}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode16}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode16}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode17}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode17}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode17}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode18}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode18}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode18}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode19}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode19}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode19}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode20}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode20}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode20}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode21}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode21}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode21}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode22}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode22}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode22}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_categoryCode23}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.categoryCode23}" title="#{bundle.ViewAssetMasterFileTitle_categoryCode23}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_businessUnit}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.businessUnit}" title="#{bundle.ViewAssetMasterFileTitle_businessUnit}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_description}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.description}" title="#{bundle.ViewAssetMasterFileTitle_description}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_description02}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.description02}" title="#{bundle.ViewAssetMasterFileTitle_description02}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_description03}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.description03}" title="#{bundle.ViewAssetMasterFileTitle_description03}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_descriptionCompressed}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.descriptionCompressed}" title="#{bundle.ViewAssetMasterFileTitle_descriptionCompressed}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateAcquired}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateAcquired}" title="#{bundle.ViewAssetMasterFileTitle_dateAcquired}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateDisposedOrRetired}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateDisposedOrRetired}" title="#{bundle.ViewAssetMasterFileTitle_dateDisposedOrRetired}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_equipmentStatusUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.equipmentStatusUdc}" title="#{bundle.ViewAssetMasterFileTitle_equipmentStatusUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_newOrUsedOnAcquisitionUdc}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.newOrUsedOnAcquisitionUdc}" title="#{bundle.ViewAssetMasterFileTitle_newOrUsedOnAcquisitionUdc}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountEstimatedSalvageValue}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountEstimatedSalvageValue}" title="#{bundle.ViewAssetMasterFileTitle_amountEstimatedSalvageValue}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountReplacementCost}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountReplacementCost}" title="#{bundle.ViewAssetMasterFileTitle_amountReplacementCost}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountLastYearsReplacementCost}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountLastYearsReplacementCost}" title="#{bundle.ViewAssetMasterFileTitle_amountLastYearsReplacementCost}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetCostAccBu}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetCostAccBu}" title="#{bundle.ViewAssetMasterFileTitle_assetCostAccBu}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetCostAccObject}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetCostAccObject}" title="#{bundle.ViewAssetMasterFileTitle_assetCostAccObject}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetCostAccSubsidiary}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetCostAccSubsidiary}" title="#{bundle.ViewAssetMasterFileTitle_assetCostAccSubsidiary}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_accumulatedDepreciationAccBu}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.accumulatedDepreciationAccBu}" title="#{bundle.ViewAssetMasterFileTitle_accumulatedDepreciationAccBu}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_accumulatedDepreciationAccObjct}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.accumulatedDepreciationAccObjct}" title="#{bundle.ViewAssetMasterFileTitle_accumulatedDepreciationAccObjct}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_accumulatedDepreciationAccSub}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.accumulatedDepreciationAccSub}" title="#{bundle.ViewAssetMasterFileTitle_accumulatedDepreciationAccSub}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_depreciationExpenseBu}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.depreciationExpenseBu}" title="#{bundle.ViewAssetMasterFileTitle_depreciationExpenseBu}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_depreciationExpenseObject}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.depreciationExpenseObject}" title="#{bundle.ViewAssetMasterFileTitle_depreciationExpenseObject}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_depreciationExpenseSubsidiary}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.depreciationExpenseSubsidiary}" title="#{bundle.ViewAssetMasterFileTitle_depreciationExpenseSubsidiary}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetRevenueBu}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetRevenueBu}" title="#{bundle.ViewAssetMasterFileTitle_assetRevenueBu}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetRevenueObject}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetRevenueObject}" title="#{bundle.ViewAssetMasterFileTitle_assetRevenueObject}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetRevenueSubsidiary}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetRevenueSubsidiary}" title="#{bundle.ViewAssetMasterFileTitle_assetRevenueSubsidiary}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_disposalAcccumulatedDepreciationBu}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.disposalAcccumulatedDepreciationBu}" title="#{bundle.ViewAssetMasterFileTitle_disposalAcccumulatedDepreciationBu}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_disposalAccumulatedDepreciationObj}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.disposalAccumulatedDepreciationObj}" title="#{bundle.ViewAssetMasterFileTitle_disposalAccumulatedDepreciationObj}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_disposalAccumulatedDepreciationSub}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.disposalAccumulatedDepreciationSub}" title="#{bundle.ViewAssetMasterFileTitle_disposalAccumulatedDepreciationSub}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetItemCurrentQuantity}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetItemCurrentQuantity}" title="#{bundle.ViewAssetMasterFileTitle_assetItemCurrentQuantity}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_assetItemOriginalQuantity}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.assetItemOriginalQuantity}" title="#{bundle.ViewAssetMasterFileTitle_assetItemOriginalQuantity}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_taxEntityAdr}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.taxEntityAdr}" title="#{bundle.ViewAssetMasterFileTitle_taxEntityAdr}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountInvestmentTaxCredit}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountInvestmentTaxCredit}" title="#{bundle.ViewAssetMasterFileTitle_amountInvestmentTaxCredit}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountInvestmentTaxCreditPye}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountInvestmentTaxCreditPye}" title="#{bundle.ViewAssetMasterFileTitle_amountInvestmentTaxCreditPye}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_financingMethod}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.financingMethod}" title="#{bundle.ViewAssetMasterFileTitle_financingMethod}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_itcOwned}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.itcOwned}" title="#{bundle.ViewAssetMasterFileTitle_itcOwned}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_purchaseOption}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.purchaseOption}" title="#{bundle.ViewAssetMasterFileTitle_purchaseOption}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountPurchaseOptionPrice}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountPurchaseOptionPrice}" title="#{bundle.ViewAssetMasterFileTitle_amountPurchaseOptionPrice}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_purchaseOptionCreditPercentage}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.purchaseOptionCreditPercentage}" title="#{bundle.ViewAssetMasterFileTitle_purchaseOptionCreditPercentage}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountPurchaseOptionMaximumCredit}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountPurchaseOptionMaximumCredit}" title="#{bundle.ViewAssetMasterFileTitle_amountPurchaseOptionMaximumCredit}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_addressNumberLessor}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.addressNumberLessor}" title="#{bundle.ViewAssetMasterFileTitle_addressNumberLessor}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateContract}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateContract}" title="#{bundle.ViewAssetMasterFileTitle_dateContract}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateExpired}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateExpired}" title="#{bundle.ViewAssetMasterFileTitle_dateExpired}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountMonthlyPayment}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountMonthlyPayment}" title="#{bundle.ViewAssetMasterFileTitle_amountMonthlyPayment}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_nameRemark}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.nameRemark}" title="#{bundle.ViewAssetMasterFileTitle_nameRemark}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_additionalRemark}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.additionalRemark}" title="#{bundle.ViewAssetMasterFileTitle_additionalRemark}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_insurancePolicyNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.insurancePolicyNumber}" title="#{bundle.ViewAssetMasterFileTitle_insurancePolicyNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_insuranceCompany}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.insuranceCompany}" title="#{bundle.ViewAssetMasterFileTitle_insuranceCompany}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_policyRenewalMonth}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.policyRenewalMonth}" title="#{bundle.ViewAssetMasterFileTitle_policyRenewalMonth}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountInsurancePremium}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountInsurancePremium}" title="#{bundle.ViewAssetMasterFileTitle_amountInsurancePremium}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_amountInsuranceValue}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.amountInsuranceValue}" title="#{bundle.ViewAssetMasterFileTitle_amountInsuranceValue}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_insuranceValueIndex}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.insuranceValueIndex}" title="#{bundle.ViewAssetMasterFileTitle_insuranceValueIndex}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_userId}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.userId}" title="#{bundle.ViewAssetMasterFileTitle_userId}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateLastChanged}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateLastChanged}" title="#{bundle.ViewAssetMasterFileTitle_dateLastChanged}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_businessUnitlocation}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.businessUnitlocation}" title="#{bundle.ViewAssetMasterFileTitle_businessUnitlocation}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_programOd}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.programOd}" title="#{bundle.ViewAssetMasterFileTitle_programOd}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateBeginningEffective}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateBeginningEffective}" title="#{bundle.ViewAssetMasterFileTitle_dateBeginningEffective}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateExpectedReturn}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateExpectedReturn}" title="#{bundle.ViewAssetMasterFileTitle_dateExpectedReturn}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_nameExplanation}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.nameExplanation}" title="#{bundle.ViewAssetMasterFileTitle_nameExplanation}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_nameRemarkExplanation}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.nameRemarkExplanation}" title="#{bundle.ViewAssetMasterFileTitle_nameRemarkExplanation}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_addressNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.addressNumber}" title="#{bundle.ViewAssetMasterFileTitle_addressNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_standardFuelConsumption}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.standardFuelConsumption}" title="#{bundle.ViewAssetMasterFileTitle_standardFuelConsumption}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_unit}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.unit}" title="#{bundle.ViewAssetMasterFileTitle_unit}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_itemNumberShort}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.itemNumberShort}" title="#{bundle.ViewAssetMasterFileTitle_itemNumberShort}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_ndItemNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.ndItemNumber}" title="#{bundle.ViewAssetMasterFileTitle_ndItemNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_parentShortItemNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.parentShortItemNumber}" title="#{bundle.ViewAssetMasterFileTitle_parentShortItemNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_kitNdItemNumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.kitNdItemNumber}" title="#{bundle.ViewAssetMasterFileTitle_kitNdItemNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_AFENumber}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.AFENumber}" title="#{bundle.ViewAssetMasterFileTitle_AFENumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_jobType}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.jobType}" title="#{bundle.ViewAssetMasterFileTitle_jobType}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_jobStep}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.jobStep}" title="#{bundle.ViewAssetMasterFileTitle_jobStep}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_unionCode}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.unionCode}" title="#{bundle.ViewAssetMasterFileTitle_unionCode}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_subledgerInactive}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.subledgerInactive}" title="#{bundle.ViewAssetMasterFileTitle_subledgerInactive}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_dateUpdated}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.dateUpdated}" title="#{bundle.ViewAssetMasterFileTitle_dateUpdated}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_workStationId}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.workStationId}" title="#{bundle.ViewAssetMasterFileTitle_workStationId}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_timeLastUpdated}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.timeLastUpdated}" title="#{bundle.ViewAssetMasterFileTitle_timeLastUpdated}">
+                            <f:convertDateTime pattern="HH:mm:ss" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_allowWorkOrderYn}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.allowWorkOrderYn}" title="#{bundle.ViewAssetMasterFileTitle_allowWorkOrderYn}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_criticality}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.criticality}" title="#{bundle.ViewAssetMasterFileTitle_criticality}"/>
+                        <h:outputText value="#{bundle.ViewAssetMasterFileLabel_datewarrantyexpirationJulian}"/>
+                        <h:outputText value="#{assetMasterFileController.selected.datewarrantyexpirationJulian}" title="#{bundle.ViewAssetMasterFileTitle_datewarrantyexpirationJulian}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="AssetMasterFileViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

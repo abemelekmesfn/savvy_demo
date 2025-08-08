@@ -1,0 +1,167 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pm="http://primefaces.org/mirage">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/primeicons/primeicons.css"/>
+
+    <div class="layout-sidebar">
+        <!-- Sidebar Header with Centered Logo -->
+        <div class="sidebar-header">
+            <h:form>
+                <p:graphicImage name="images/gg.png" library="mirage-layout" width="120" height="120"
+                                style="border-radius: 50%; margin: 0 auto; display: block; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);"/>
+                <h2 class="sidebar-title"
+                    style="color: #ffffff; font-size: 20px; text-align: center; margin-top: 15px;">Welcome</h2>
+            </h:form>
+        </div>
+
+        <!-- Sidebar Navigation Menu with Animation -->
+        <div class="sidebar-menu animated-menu" >
+            <h:form>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+
+                    <li style="margin: 15px 0;">
+                        <a href="#" style="color: #ffffff; text-decoration: none; font-size: 14px;">
+                            <i class="pi pi-dashboard" style="margin-right: 8px; color: #3498db;"></i> Dashboard
+                        </a>
+                    </li>
+                    <li style="margin: 15px 0;">
+                        <a href="index.xhtml" style="color: #ffffff; text-decoration: none; font-size: 14px;">
+                            <i class="pi pi-home" style="margin-right: 8px; color: #1abc9c;"></i> Home
+                        </a>
+                    </li>
+                    <li style="margin: 15px 0;">
+                        <a href="#" style="color: #ffffff; text-decoration: none; font-size: 14px;">
+                            <i class="pi pi-folder" style="margin-right: 8px; color: #e74c3c;"></i> Files
+                        </a>
+                    </li>
+                    <li style="margin: 15px 0;">
+                        <a href="#" style="color: #ffffff; text-decoration: none; font-size: 14px;">
+                            <i class="pi pi-chart-line" style="margin-right: 8px; color: #2ecc71;"></i> Analytics
+                        </a>
+                    </li>
+                </ul>
+            </h:form>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <h3 style="color: #ffffff; font-size: 16px; text-align: center; margin-bottom: 10px; text-transform: uppercase;">Quick Links</h3>
+            <h:form>
+                <ul style="list-style: none; padding: 0; margin: 0; text-align: center;">
+
+                    <li style="margin: 15px 0;">
+                        <a href="#" style="color: #ffffff; text-decoration: none; font-size: 14px;">
+                            <i class="pi pi-info-circle" style="margin-right: 8px; color: #f39c12;"></i> Help
+                        </a>
+                    </li>
+                    <li style="margin: 15px 0;">
+                        <a href="#" style="color: #ffffff; text-decoration: none; font-size: 14px;">
+                            <i class="pi pi-cog" style="margin-right: 8px; color: #3498db;"></i> Settings
+                        </a>
+                    </li>
+                </ul>
+            </h:form>
+        </div>
+    </div>
+
+    <style>
+        /* Sidebar Styling */
+        .layout-sidebar {
+            background: linear-gradient(135deg, #5d6d7e, #34495e);
+            width: 260px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            border-right: 3px solid #1abc9c;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-title {
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Sidebar Menu Styling */
+        .sidebar-menu ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .sidebar-menu ul li {
+            margin: 10px 0;
+        }
+
+        .sidebar-menu ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .sidebar-menu ul li a:hover {
+            background-color: #1abc9c;
+            color: #ffffff;
+        }
+
+        /* Animation for Sidebar Menu */
+        .animated-menu {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Quick Links Styling */
+        .quick-links ul {
+            padding: 0;
+        }
+
+        .quick-links ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quick-links ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .quick-links ul li a:hover {
+            color: #1abc9c;
+            transform: translateX(5px);
+        }
+
+        h3 {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+        }
+    </style>
+</ui:composition>

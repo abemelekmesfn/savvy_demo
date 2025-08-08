@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition template="/WEB-INF/demoTemplate.xhtml">
+
+
+        <ui:define name="title">
+            <h:outputText value="DepreciationRules"></h:outputText>
+        </ui:define>
+
+        <ui:define name="content">
+            <h:form id="DepreciationRulesListForm">
+                <p:panel header="DepreciationRules">
+                    <p:toolbar styleClass="p-mb-4">
+
+                        <p:toolbarGroup>
+                            <p:commandButton id="createButton" styleClass="p-mr-2 p-mb-2" icon="pi pi-plus"   value="Create" actionListener="#{depreciationRulesController.prepareCreate}" action="Create.xhtml?faces-redirect=true" />
+                            <p:commandButton id="copyButton"  actionListener="#{depreciationRulesController.prepareCopy}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-copy" value="Copy" action="Create.xhtml?faces-redirect=true" disabled="#{empty depreciationRulesController.multiselectionItems}"/>
+                            <p:commandButton   id="editButton" actionListener="#{depreciationRulesController.prepareEdit}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-pencil" value="Edit" action="Edit.xhtml?faces-redirect=true" disabled="#{empty depreciationRulesController.multiselectionItems}"/>
+                            <p:commandButton id="deleteButton"   styleClass="p-mr-2 p-mb-2" icon="pi pi-trash"  value="Delete" actionListener="#{depreciationRulesController.destroy}" update=":growl,datalist" disabled="#{empty depreciationRulesController.multiselectionItems}">
+                                <p:confirm type="popup" header="Confirmation" message="Do you want to delete this record?" icon="pi pi-info-circle"/>
+                            </p:commandButton>
+                            <p:commandButton icon="pi pi-arrow-left" styleClass="p-mr-2 p-mb-2" value="Back" onclick="window.history.back()"/>
+                            <p:menuButton styleClass="p-mr-2 p-mb-2" icon="pi pi-list" value="Details">
+                                //Add Something
+                            </p:menuButton>
+                            <p:menuButton styleClass="p-mr-2 p-mb-2" icon="pi pi-list" value="Others">
+                                //Add Something
+                            </p:menuButton>
+                        </p:toolbarGroup>
+
+                        <p:toolbarGroup>
+                            <p:commandButton styleClass="p-mr-2 p-mb-2" icon="pi pi-refresh"   value="Refresh All List"  actionListener="#{depreciationRulesController.refreshList}" update="datalist"/>
+                        </p:toolbarGroup> 
+                        <p:toolbarGroup> 
+                            <p:menuButton styleClass="p-mr-2 p-mb-2" icon="pi pi-list" value="Column">
+                                //Add Something
+                            </p:menuButton>
+                        </p:toolbarGroup> 
+
+                        <p:toolbarGroup>
+
+                            <p:menuButton value="Export">
+                                <p:menuitem value="XLS" styleClass="p-mr-2 p-mb-2" icon="pi pi-upload">
+                                    <p:dataExporter type="xls" target="datalist" fileName="Depreciation Rule List"/>
+                                </p:menuitem>
+                                <p:menuitem value="PDF" styleClass="p-mr-2 p-mb-2">
+                                    <p:dataExporter type="pdf" target="datalist" fileName="Depreciation Rule List"/>
+                                </p:menuitem>
+                                <p:menuitem value="CSV" styleClass="p-mr-2 p-mb-2">
+                                    <p:dataExporter type="csv" target="datalist" fileName="Depreciation Rule List" />
+                                </p:menuitem>
+                                <p:menuitem value="XML" styleClass="p-mr-2 p-mb-2">
+                                    <p:dataExporter type="xml" target="datalist" fileName="Depreciation Rule List"/>
+                                </p:menuitem>
+                            </p:menuButton>
+                        </p:toolbarGroup> 
+                    </p:toolbar>
+                    <br/>
+                    <p:dataTable id="datalist" value="#{depreciationRulesController.items}" var="item"
+                                 selectionPageOnly="false" selection="#{depreciationRulesController.multiselectionItems}"
+                                 paginator="true"  tableStyle="width:auto"
+                                 paginatorPosition="bottom"
+                                 reflow="true"
+                                 styleClass="ui-datatable-striped ui-datatable-sm ui-datatable-gridlines"
+                                 rowSelectMode="none" resizableColumns="true" resizeMode="expand"
+                                 rowKey="#{item.id}"
+                                 rows="10" widgetVar="widgetItem" filteredValue="#{depreciationRulesController.filteredValues}"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+
+                        <p:ajax event="rowSelectCheckbox"   update="@form DepreciationRulesListForm:createButton DepreciationRulesListForm:copyButton DepreciationRulesListForm:editButton DepreciationRulesListForm:deleteButton"/>
+                        <p:ajax event="rowUnselectCheckbox" update="@form DepreciationRulesListForm:createButton DepreciationRulesListForm:copyButton DepreciationRulesListForm:editButton DepreciationRulesListForm:deleteButton"/>
+
+                        <p:column selectionMode="multiple" style="width: 16px; text-align: center"/>
+                        <p:column  sortBy="#{item.depreciationMethodUdc}"  filterBy="#{item.depreciationMethodUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="depreciationMethodUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.depreciationMethodUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.description}"  filterBy="#{item.description}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="description"/>
+                            </f:facet>
+                            <h:outputText value="#{item.description}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.depreciationInformationUdc}"  filterBy="#{item.depreciationInformationUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="depreciationInformationUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.depreciationInformationUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.computationMethodUdc}"  filterBy="#{item.computationMethodUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="computationMethodUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.computationMethodUdc}"/>
+                        </p:column>
+
+                        <p:column  sortBy="#{item.lifeMonths}"  filterBy="#{item.lifeMonths}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="lifeMonths"/>
+                            </f:facet>
+                            <h:outputText value="#{item.lifeMonths}"/>
+                        </p:column>
+
+
+                        <p:column  sortBy="#{item.dateFrom}"  filterBy="#{item.dateFrom}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateFrom"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateFrom}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateThru}"  filterBy="#{item.dateThru}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateThru"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateThru}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateBeginningEffective}"  filterBy="#{item.dateBeginningEffective}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateBeginningEffective"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateBeginningEffective}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateEndingEffective}"  filterBy="#{item.dateEndingEffective}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateEndingEffective"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateEndingEffective}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.depreciationBusinessUnitUdc}"  filterBy="#{item.depreciationBusinessUnitUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="depreciationBusinessUnitUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.depreciationBusinessUnitUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.fiscalDatePatternUdc}"  filterBy="#{item.fiscalDatePatternUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="fiscalDatePatternUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.fiscalDatePatternUdc}"/>
+                        </p:column>
+
+                        <p:column  sortBy="#{item.firstYearSpreadConventionUdc}"  filterBy="#{item.firstYearSpreadConventionUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="firstYearSpreadConventionUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.firstYearSpreadConventionUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.lifeYearReferenceConventionUdc}"  filterBy="#{item.lifeYearReferenceConventionUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="lifeYearReferenceConventionUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.lifeYearReferenceConventionUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.lastYearSpreadConventionUdc}"  filterBy="#{item.lastYearSpreadConventionUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="lastYearSpreadConventionUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.lastYearSpreadConventionUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.disposalConventionUdc}"  filterBy="#{item.disposalConventionUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="disposalConventionUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.disposalConventionUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.overUnderAllowedUdc}"  filterBy="#{item.overUnderAllowedUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="overUnderAllowedUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.overUnderAllowedUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.negativeAllowedUdc}"  filterBy="#{item.negativeAllowedUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="negativeAllowedUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.negativeAllowedUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.secondaryAcctConventionUdc}"  filterBy="#{item.secondaryAcctConventionUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="secondaryAcctConventionUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.secondaryAcctConventionUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.depreciationCalculationFlag}"  filterBy="#{item.depreciationCalculationFlag}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="depreciationCalculationFlag"/>
+                            </f:facet>
+                            <h:outputText value="#{item.depreciationCalculationFlag}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.editDisable}"  filterBy="#{item.editDisable}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="editDisable"/>
+                            </f:facet>
+                            <h:outputText value="#{item.editDisable}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateLastChanged}"  filterBy="#{item.dateLastChanged}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateLastChanged"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateLastChanged}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.userId}"  filterBy="#{item.userId}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="userId"/>
+                            </f:facet>
+                            <h:outputText value="#{item.userId}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.programId}"  filterBy="#{item.programId}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="programId"/>
+                            </f:facet>
+                            <h:outputText value="#{item.programId}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateUpdated}"  filterBy="#{item.dateUpdated}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateUpdated"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateUpdated}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.workStationId}"  filterBy="#{item.workStationId}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="workStationId"/>
+                            </f:facet>
+                            <h:outputText value="#{item.workStationId}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.timeLastUpdated}"  filterBy="#{item.timeLastUpdated}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="timeLastUpdated"/>
+                            </f:facet>
+                            <h:outputText value="#{item.timeLastUpdated}">
+                                <f:convertDateTime pattern="HH:mm:ss" />
+                            </h:outputText>
+                        </p:column>
+                    </p:dataTable>
+                    <p:contextMenu for="datalist">
+                        <p:menuitem  id="createButton1" styleClass="p-mr-2 p-mb-2" icon="pi pi-plus"   value="Create" actionListener="#{depreciationRulesController.prepareCreate}" action="Create.xhtml?faces-redirect=true" />
+                        <p:menuitem  id="copyButton1" actionListener="#{depreciationRulesController.prepareCopy}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-copy" value="Copy" action="Create.xhtml?faces-redirect=true" disabled="#{empty depreciationRulesController.multiselectionItems}"/>
+                        <p:menuitem id="editButton1"  actionListener="#{depreciationRulesController.prepareEdit}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-pencil" value="Edit" action="Edit.xhtml?faces-redirect=true" disabled="#{empty depreciationRulesController.multiselectionItems}"/>
+                        <p:menuitem id="deleteButton1"  styleClass="p-mr-2 p-mb-2" icon="pi pi-trash"  value="Delete" actionListener="#{depreciationRulesController.destroy}" update=":growl,datalist" disabled="#{empty depreciationRulesController.multiselectionItems}">
+                            <p:confirm type="popup" header="Confirmation" message="Do you want to delete this record?" icon="pi pi-info-circle"/>
+                        </p:menuitem>
+                        <p:submenu  icon="pi pi-list" label="Details">
+                        </p:submenu>
+
+                    </p:contextMenu>
+                    <p:confirmPopup global="true">
+                        <p:commandButton value="No" type="button" styleClass="ui-confirm-popup-no ui-button-flat"/>
+                        <p:commandButton value="Yes" type="button" styleClass="ui-confirm-popup-yes" />
+                    </p:confirmPopup>
+                </p:panel>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

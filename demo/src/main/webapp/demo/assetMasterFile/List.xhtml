@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition template="/WEB-INF/demoTemplate.xhtml">
+
+
+        <ui:define name="title">
+            <h:outputText value="AssetMasterFile"></h:outputText>
+        </ui:define>
+
+        <ui:define name="content">
+            <h:form id="AssetMasterFileListForm">
+                <p:panel header="AssetMasterFile">
+                    <p:toolbar styleClass="p-mb-4">
+
+                        <p:toolbarGroup>
+                            <p:commandButton id="createButton" styleClass="p-mr-2 p-mb-2" icon="pi pi-plus"   value="Create" actionListener="#{assetMasterFileController.prepareCreate}" action="Create.xhtml?faces-redirect=true" />
+                            <p:commandButton id="copyButton"  actionListener="#{assetMasterFileController.prepareCopy}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-copy" value="Copy" action="Create.xhtml?faces-redirect=true" disabled="#{empty assetMasterFileController.multiselectionItems}"/>
+                            <p:commandButton   id="editButton" actionListener="#{assetMasterFileController.prepareEdit}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-pencil" value="Edit" action="Edit.xhtml?faces-redirect=true" disabled="#{empty assetMasterFileController.multiselectionItems}"/>
+                            <p:commandButton id="deleteButton"   styleClass="p-mr-2 p-mb-2" icon="pi pi-trash"  value="Delete" actionListener="#{assetMasterFileController.destroy}" update=":growl,datalist" disabled="#{empty assetMasterFileController.multiselectionItems}">
+                                <p:confirm type="popup" header="Confirmation" message="Do you want to delete this record?" icon="pi pi-info-circle"/>
+                            </p:commandButton>
+                            <p:commandButton icon="pi pi-arrow-left" styleClass="p-mr-2 p-mb-2" value="Back" onclick="window.history.back()"/>
+                            <p:menuButton styleClass="p-mr-2 p-mb-2" icon="pi pi-list" value="Details">
+                                //Add Something
+                            </p:menuButton>
+                            <p:menuButton styleClass="p-mr-2 p-mb-2" icon="pi pi-list" value="Others">
+                                //Add Something
+                            </p:menuButton>
+                        </p:toolbarGroup>
+
+                        <p:toolbarGroup>
+                            <p:commandButton styleClass="p-mr-2 p-mb-2" icon="pi pi-refresh"   value="Refresh All List"  actionListener="#{assetMasterFileController.refreshList}" update="datalist"/>
+                        </p:toolbarGroup> 
+                        <p:toolbarGroup> 
+                            <p:menuButton styleClass="p-mr-2 p-mb-2" icon="pi pi-list" value="Column">
+                                //Add Something
+                            </p:menuButton>
+                        </p:toolbarGroup> 
+
+                        <p:toolbarGroup>
+
+                            <p:menuButton value="Export">
+                                <p:menuitem value="XLS" styleClass="p-mr-2 p-mb-2" icon="pi pi-upload">
+                                    <p:dataExporter type="xls" target="datalist" fileName="#{bundle.ListAssetMasterFileTitle}"/>
+                                </p:menuitem>
+                                <p:menuitem value="PDF" styleClass="p-mr-2 p-mb-2">
+                                    <p:dataExporter type="pdf" target="datalist" fileName="#{bundle.ListAssetMasterFileTitle}"/>
+                                </p:menuitem>
+                                <p:menuitem value="CSV" styleClass="p-mr-2 p-mb-2">
+                                    <p:dataExporter type="csv" target="datalist" fileName="#{bundle.ListAssetMasterFileTitle}" />
+                                </p:menuitem>
+                                <p:menuitem value="XML" styleClass="p-mr-2 p-mb-2">
+                                    <p:dataExporter type="xml" target="datalist" fileName="#{bundle.ListAssetMasterFileTitle}"/>
+                                </p:menuitem>
+                            </p:menuButton>
+                        </p:toolbarGroup> 
+                    </p:toolbar>
+                    <br/>
+                    <p:dataTable id="datalist" value="#{assetMasterFileController.items}" var="item"
+                                 selectionPageOnly="false" selection="#{assetMasterFileController.multiselectionItems}"
+                                 paginator="true"  tableStyle="width:auto"
+                                 paginatorPosition="bottom"
+                                 reflow="true"
+                                 styleClass="ui-datatable-striped ui-datatable-sm ui-datatable-gridlines"
+                                 rowSelectMode="none" resizableColumns="true" resizeMode="expand"
+                                 rowKey="#{item.id}"
+                                 rows="10" widgetVar="widgetItem" filteredValue="#{assetMasterFileController.filteredValues}"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+
+                        <p:ajax event="rowSelectCheckbox"   update="@form AssetMasterFileListForm:createButton AssetMasterFileListForm:copyButton AssetMasterFileListForm:editButton AssetMasterFileListForm:deleteButton"/>
+                        <p:ajax event="rowUnselectCheckbox" update="@form AssetMasterFileListForm:createButton AssetMasterFileListForm:copyButton AssetMasterFileListForm:editButton AssetMasterFileListForm:deleteButton"/>
+
+                        <p:column selectionMode="multiple" style="width: 16px; text-align: center"/>
+                        <p:column  sortBy="#{item.id}"  filterBy="#{item.id}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="id"/>
+                            </f:facet>
+                            <h:outputText value="#{item.id}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.companyNumber}"  filterBy="#{item.companyNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="companyNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.companyNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetItemNumber}"  filterBy="#{item.assetItemNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetItemNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetItemNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.unitOrTagNumberUdc}"  filterBy="#{item.unitOrTagNumberUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="unitOrTagNumberUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.unitOrTagNumberUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.parentNumber}"  filterBy="#{item.parentNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="parentNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.parentNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.serialNumber}"  filterBy="#{item.serialNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="serialNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.serialNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.sequenceNumber}"  filterBy="#{item.sequenceNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="sequenceNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.sequenceNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.majorAccountingClassUdc}"  filterBy="#{item.majorAccountingClassUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="majorAccountingClassUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.majorAccountingClassUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.majorEquipmentClassUdc}"  filterBy="#{item.majorEquipmentClassUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="majorEquipmentClassUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.majorEquipmentClassUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.manufacturerUdc}"  filterBy="#{item.manufacturerUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="manufacturerUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.manufacturerUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.modelYearUdc}"  filterBy="#{item.modelYearUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="modelYearUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.modelYearUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.usageMilesOrHoursUdc}"  filterBy="#{item.usageMilesOrHoursUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="usageMilesOrHoursUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.usageMilesOrHoursUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode6}"  filterBy="#{item.categoryCode6}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode6"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode6}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode7}"  filterBy="#{item.categoryCode7}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode7"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode7}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode8}"  filterBy="#{item.categoryCode8}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode8"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode8}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode9}"  filterBy="#{item.categoryCode9}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode9"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode9}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode10}"  filterBy="#{item.categoryCode10}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode10"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode10}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode11}"  filterBy="#{item.categoryCode11}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode11"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode11}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode12}"  filterBy="#{item.categoryCode12}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode12"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode12}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode13}"  filterBy="#{item.categoryCode13}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode13"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode13}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode14}"  filterBy="#{item.categoryCode14}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode14"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode14}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode15}"  filterBy="#{item.categoryCode15}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode15"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode15}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode16}"  filterBy="#{item.categoryCode16}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode16"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode16}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode17}"  filterBy="#{item.categoryCode17}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode17"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode17}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode18}"  filterBy="#{item.categoryCode18}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode18"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode18}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode19}"  filterBy="#{item.categoryCode19}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode19"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode19}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode20}"  filterBy="#{item.categoryCode20}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode20"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode20}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode21}"  filterBy="#{item.categoryCode21}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode21"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode21}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode22}"  filterBy="#{item.categoryCode22}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode22"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode22}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.categoryCode23}"  filterBy="#{item.categoryCode23}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="categoryCode23"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryCode23}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.businessUnit}"  filterBy="#{item.businessUnit}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="businessUnit"/>
+                            </f:facet>
+                            <h:outputText value="#{item.businessUnit}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.description}"  filterBy="#{item.description}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="description"/>
+                            </f:facet>
+                            <h:outputText value="#{item.description}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.description02}"  filterBy="#{item.description02}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="description02"/>
+                            </f:facet>
+                            <h:outputText value="#{item.description02}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.description03}"  filterBy="#{item.description03}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="description03"/>
+                            </f:facet>
+                            <h:outputText value="#{item.description03}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.descriptionCompressed}"  filterBy="#{item.descriptionCompressed}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="descriptionCompressed"/>
+                            </f:facet>
+                            <h:outputText value="#{item.descriptionCompressed}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateAcquired}"  filterBy="#{item.dateAcquired}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateAcquired"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateAcquired}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateDisposedOrRetired}"  filterBy="#{item.dateDisposedOrRetired}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateDisposedOrRetired"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateDisposedOrRetired}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.equipmentStatusUdc}"  filterBy="#{item.equipmentStatusUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="equipmentStatusUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.equipmentStatusUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.newOrUsedOnAcquisitionUdc}"  filterBy="#{item.newOrUsedOnAcquisitionUdc}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="newOrUsedOnAcquisitionUdc"/>
+                            </f:facet>
+                            <h:outputText value="#{item.newOrUsedOnAcquisitionUdc}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountEstimatedSalvageValue}"  filterBy="#{item.amountEstimatedSalvageValue}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountEstimatedSalvageValue"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountEstimatedSalvageValue}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountReplacementCost}"  filterBy="#{item.amountReplacementCost}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountReplacementCost"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountReplacementCost}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountLastYearsReplacementCost}"  filterBy="#{item.amountLastYearsReplacementCost}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountLastYearsReplacementCost"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountLastYearsReplacementCost}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetCostAccBu}"  filterBy="#{item.assetCostAccBu}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetCostAccBu"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetCostAccBu}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetCostAccObject}"  filterBy="#{item.assetCostAccObject}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetCostAccObject"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetCostAccObject}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetCostAccSubsidiary}"  filterBy="#{item.assetCostAccSubsidiary}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetCostAccSubsidiary"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetCostAccSubsidiary}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.accumulatedDepreciationAccBu}"  filterBy="#{item.accumulatedDepreciationAccBu}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="accumulatedDepreciationAccBu"/>
+                            </f:facet>
+                            <h:outputText value="#{item.accumulatedDepreciationAccBu}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.accumulatedDepreciationAccObjct}"  filterBy="#{item.accumulatedDepreciationAccObjct}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="accumulatedDepreciationAccObjct"/>
+                            </f:facet>
+                            <h:outputText value="#{item.accumulatedDepreciationAccObjct}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.accumulatedDepreciationAccSub}"  filterBy="#{item.accumulatedDepreciationAccSub}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="accumulatedDepreciationAccSub"/>
+                            </f:facet>
+                            <h:outputText value="#{item.accumulatedDepreciationAccSub}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.depreciationExpenseBu}"  filterBy="#{item.depreciationExpenseBu}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="depreciationExpenseBu"/>
+                            </f:facet>
+                            <h:outputText value="#{item.depreciationExpenseBu}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.depreciationExpenseObject}"  filterBy="#{item.depreciationExpenseObject}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="depreciationExpenseObject"/>
+                            </f:facet>
+                            <h:outputText value="#{item.depreciationExpenseObject}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.depreciationExpenseSubsidiary}"  filterBy="#{item.depreciationExpenseSubsidiary}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="depreciationExpenseSubsidiary"/>
+                            </f:facet>
+                            <h:outputText value="#{item.depreciationExpenseSubsidiary}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetRevenueBu}"  filterBy="#{item.assetRevenueBu}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetRevenueBu"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetRevenueBu}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetRevenueObject}"  filterBy="#{item.assetRevenueObject}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetRevenueObject"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetRevenueObject}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetRevenueSubsidiary}"  filterBy="#{item.assetRevenueSubsidiary}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetRevenueSubsidiary"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetRevenueSubsidiary}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.disposalAcccumulatedDepreciationBu}"  filterBy="#{item.disposalAcccumulatedDepreciationBu}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="disposalAcccumulatedDepreciationBu"/>
+                            </f:facet>
+                            <h:outputText value="#{item.disposalAcccumulatedDepreciationBu}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.disposalAccumulatedDepreciationObj}"  filterBy="#{item.disposalAccumulatedDepreciationObj}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="disposalAccumulatedDepreciationObj"/>
+                            </f:facet>
+                            <h:outputText value="#{item.disposalAccumulatedDepreciationObj}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.disposalAccumulatedDepreciationSub}"  filterBy="#{item.disposalAccumulatedDepreciationSub}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="disposalAccumulatedDepreciationSub"/>
+                            </f:facet>
+                            <h:outputText value="#{item.disposalAccumulatedDepreciationSub}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetItemCurrentQuantity}"  filterBy="#{item.assetItemCurrentQuantity}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetItemCurrentQuantity"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetItemCurrentQuantity}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.assetItemOriginalQuantity}"  filterBy="#{item.assetItemOriginalQuantity}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="assetItemOriginalQuantity"/>
+                            </f:facet>
+                            <h:outputText value="#{item.assetItemOriginalQuantity}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.taxEntityAdr}"  filterBy="#{item.taxEntityAdr}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="taxEntityAdr"/>
+                            </f:facet>
+                            <h:outputText value="#{item.taxEntityAdr}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountInvestmentTaxCredit}"  filterBy="#{item.amountInvestmentTaxCredit}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountInvestmentTaxCredit"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountInvestmentTaxCredit}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountInvestmentTaxCreditPye}"  filterBy="#{item.amountInvestmentTaxCreditPye}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountInvestmentTaxCreditPye"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountInvestmentTaxCreditPye}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.financingMethod}"  filterBy="#{item.financingMethod}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="financingMethod"/>
+                            </f:facet>
+                            <h:outputText value="#{item.financingMethod}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.itcOwned}"  filterBy="#{item.itcOwned}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="itcOwned"/>
+                            </f:facet>
+                            <h:outputText value="#{item.itcOwned}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.purchaseOption}"  filterBy="#{item.purchaseOption}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="purchaseOption"/>
+                            </f:facet>
+                            <h:outputText value="#{item.purchaseOption}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountPurchaseOptionPrice}"  filterBy="#{item.amountPurchaseOptionPrice}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountPurchaseOptionPrice"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountPurchaseOptionPrice}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.purchaseOptionCreditPercentage}"  filterBy="#{item.purchaseOptionCreditPercentage}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="purchaseOptionCreditPercentage"/>
+                            </f:facet>
+                            <h:outputText value="#{item.purchaseOptionCreditPercentage}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountPurchaseOptionMaximumCredit}"  filterBy="#{item.amountPurchaseOptionMaximumCredit}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountPurchaseOptionMaximumCredit"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountPurchaseOptionMaximumCredit}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.addressNumberLessor}"  filterBy="#{item.addressNumberLessor}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="addressNumberLessor"/>
+                            </f:facet>
+                            <h:outputText value="#{item.addressNumberLessor}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateContract}"  filterBy="#{item.dateContract}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateContract"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateContract}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateExpired}"  filterBy="#{item.dateExpired}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateExpired"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateExpired}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountMonthlyPayment}"  filterBy="#{item.amountMonthlyPayment}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountMonthlyPayment"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountMonthlyPayment}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.nameRemark}"  filterBy="#{item.nameRemark}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="nameRemark"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nameRemark}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.additionalRemark}"  filterBy="#{item.additionalRemark}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="additionalRemark"/>
+                            </f:facet>
+                            <h:outputText value="#{item.additionalRemark}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.insurancePolicyNumber}"  filterBy="#{item.insurancePolicyNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="insurancePolicyNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.insurancePolicyNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.insuranceCompany}"  filterBy="#{item.insuranceCompany}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="insuranceCompany"/>
+                            </f:facet>
+                            <h:outputText value="#{item.insuranceCompany}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.policyRenewalMonth}"  filterBy="#{item.policyRenewalMonth}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="policyRenewalMonth"/>
+                            </f:facet>
+                            <h:outputText value="#{item.policyRenewalMonth}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountInsurancePremium}"  filterBy="#{item.amountInsurancePremium}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountInsurancePremium"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountInsurancePremium}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.amountInsuranceValue}"  filterBy="#{item.amountInsuranceValue}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="amountInsuranceValue"/>
+                            </f:facet>
+                            <h:outputText value="#{item.amountInsuranceValue}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.insuranceValueIndex}"  filterBy="#{item.insuranceValueIndex}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="insuranceValueIndex"/>
+                            </f:facet>
+                            <h:outputText value="#{item.insuranceValueIndex}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.userId}"  filterBy="#{item.userId}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="userId"/>
+                            </f:facet>
+                            <h:outputText value="#{item.userId}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateLastChanged}"  filterBy="#{item.dateLastChanged}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateLastChanged"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateLastChanged}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.businessUnitlocation}"  filterBy="#{item.businessUnitlocation}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="businessUnitlocation"/>
+                            </f:facet>
+                            <h:outputText value="#{item.businessUnitlocation}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.programOd}"  filterBy="#{item.programOd}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="programOd"/>
+                            </f:facet>
+                            <h:outputText value="#{item.programOd}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateBeginningEffective}"  filterBy="#{item.dateBeginningEffective}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateBeginningEffective"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateBeginningEffective}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateExpectedReturn}"  filterBy="#{item.dateExpectedReturn}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateExpectedReturn"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateExpectedReturn}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.nameExplanation}"  filterBy="#{item.nameExplanation}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="nameExplanation"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nameExplanation}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.nameRemarkExplanation}"  filterBy="#{item.nameRemarkExplanation}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="nameRemarkExplanation"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nameRemarkExplanation}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.addressNumber}"  filterBy="#{item.addressNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="addressNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.addressNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.standardFuelConsumption}"  filterBy="#{item.standardFuelConsumption}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="standardFuelConsumption"/>
+                            </f:facet>
+                            <h:outputText value="#{item.standardFuelConsumption}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.unit}"  filterBy="#{item.unit}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="unit"/>
+                            </f:facet>
+                            <h:outputText value="#{item.unit}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.itemNumberShort}"  filterBy="#{item.itemNumberShort}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="itemNumberShort"/>
+                            </f:facet>
+                            <h:outputText value="#{item.itemNumberShort}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.ndItemNumber}"  filterBy="#{item.ndItemNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="ndItemNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.ndItemNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.parentShortItemNumber}"  filterBy="#{item.parentShortItemNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="parentShortItemNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.parentShortItemNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.kitNdItemNumber}"  filterBy="#{item.kitNdItemNumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="kitNdItemNumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.kitNdItemNumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.AFENumber}"  filterBy="#{item.AFENumber}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="AFENumber"/>
+                            </f:facet>
+                            <h:outputText value="#{item.AFENumber}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.jobType}"  filterBy="#{item.jobType}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="jobType"/>
+                            </f:facet>
+                            <h:outputText value="#{item.jobType}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.jobStep}"  filterBy="#{item.jobStep}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="jobStep"/>
+                            </f:facet>
+                            <h:outputText value="#{item.jobStep}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.unionCode}"  filterBy="#{item.unionCode}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="unionCode"/>
+                            </f:facet>
+                            <h:outputText value="#{item.unionCode}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.subledgerInactive}"  filterBy="#{item.subledgerInactive}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="subledgerInactive"/>
+                            </f:facet>
+                            <h:outputText value="#{item.subledgerInactive}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.dateUpdated}"  filterBy="#{item.dateUpdated}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="dateUpdated"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateUpdated}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.workStationId}"  filterBy="#{item.workStationId}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="workStationId"/>
+                            </f:facet>
+                            <h:outputText value="#{item.workStationId}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.timeLastUpdated}"  filterBy="#{item.timeLastUpdated}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="timeLastUpdated"/>
+                            </f:facet>
+                            <h:outputText value="#{item.timeLastUpdated}">
+                                <f:convertDateTime pattern="HH:mm:ss" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column  sortBy="#{item.allowWorkOrderYn}"  filterBy="#{item.allowWorkOrderYn}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="allowWorkOrderYn"/>
+                            </f:facet>
+                            <h:outputText value="#{item.allowWorkOrderYn}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.criticality}"  filterBy="#{item.criticality}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="criticality"/>
+                            </f:facet>
+                            <h:outputText value="#{item.criticality}"/>
+                        </p:column>
+                        <p:column  sortBy="#{item.datewarrantyexpirationJulian}"  filterBy="#{item.datewarrantyexpirationJulian}" filterMatchMode="contains">
+                            <f:facet name="header">
+                                <h:outputText value="datewarrantyexpirationJulian"/>
+                            </f:facet>
+                            <h:outputText value="#{item.datewarrantyexpirationJulian}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                    </p:dataTable>
+                    <p:contextMenu for="datalist">
+                        <p:menuitem  id="createButton1" styleClass="p-mr-2 p-mb-2" icon="pi pi-plus"   value="Create" actionListener="#{assetMasterFileController.prepareCreate}" action="Create.xhtml?faces-redirect=true" />
+                        <p:menuitem  id="copyButton1" actionListener="#{assetMasterFileController.prepareCopy}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-copy" value="Copy" action="Create.xhtml?faces-redirect=true" disabled="#{empty assetMasterFileController.multiselectionItems}"/>
+                        <p:menuitem id="editButton1"  actionListener="#{assetMasterFileController.prepareEdit}"   styleClass="p-mr-2 p-mb-2" icon="pi pi-pencil" value="Edit" action="Edit.xhtml?faces-redirect=true" disabled="#{empty assetMasterFileController.multiselectionItems}"/>
+                        <p:menuitem id="deleteButton1"  styleClass="p-mr-2 p-mb-2" icon="pi pi-trash"  value="Delete" actionListener="#{assetMasterFileController.destroy}" update=":growl,datalist" disabled="#{empty assetMasterFileController.multiselectionItems}">
+                            <p:confirm type="popup" header="Confirmation" message="Do you want to delete this record?" icon="pi pi-info-circle"/>
+                        </p:menuitem>
+                        <p:submenu  icon="pi pi-list" label="Details">
+                        </p:submenu>
+
+                    </p:contextMenu>
+                    <p:confirmPopup global="true">
+                        <p:commandButton value="No" type="button" styleClass="ui-confirm-popup-no ui-button-flat"/>
+                        <p:commandButton value="Yes" type="button" styleClass="ui-confirm-popup-yes" />
+                    </p:confirmPopup>
+                </p:panel>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

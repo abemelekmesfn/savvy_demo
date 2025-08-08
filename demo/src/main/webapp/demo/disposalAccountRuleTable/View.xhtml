@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="DisposalAccountRuleTableViewDlg" widgetVar="DisposalAccountRuleTableViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewDisposalAccountRuleTableTitle}">
+            <h:form id="DisposalAccountRuleTableViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{disposalAccountRuleTableController.selected != null}">
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_id}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.id}" title="#{bundle.ViewDisposalAccountRuleTableTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_company}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.company}" title="#{bundle.ViewDisposalAccountRuleTableTitle_company}"/>
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_businessUnit}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.businessUnit}" title="#{bundle.ViewDisposalAccountRuleTableTitle_businessUnit}"/>
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_objectAccount}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.objectAccount}" title="#{bundle.ViewDisposalAccountRuleTableTitle_objectAccount}"/>
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_subsidiary}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.subsidiary}" title="#{bundle.ViewDisposalAccountRuleTableTitle_subsidiary}"/>
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_equipmentStatus}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.equipmentStatus}" title="#{bundle.ViewDisposalAccountRuleTableTitle_equipmentStatus}"/>
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_ledgerTypes}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.ledgerTypes}" title="#{bundle.ViewDisposalAccountRuleTableTitle_ledgerTypes}"/>
+                        <h:outputText value="#{bundle.ViewDisposalAccountRuleTableLabel_assetAccountType}"/>
+                        <h:outputText value="#{disposalAccountRuleTableController.selected.assetAccountType}" title="#{bundle.ViewDisposalAccountRuleTableTitle_assetAccountType}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="DisposalAccountRuleTableViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

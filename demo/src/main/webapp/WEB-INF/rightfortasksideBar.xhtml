@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:form id="taskcalForm" >
+
+    <p:sidebar widgetVar="taskcal" styleClass="task-sidebar" position="right" onHide="toggleBodyScroll()" onShow="toggleBodyScroll()">
+
+        <div class="right-panel-header">
+            <div class="title">
+                <h2> #{calendarModule.dateForsidebar()}
+                    <p:clock pattern="HH:mm:ss" timeZone="#{defaults.timeZone}"/>
+                </h2>
+            </div>
+        </div>
+
+        <p:tabView id="tabpanel" multiViewState="true">
+            <p:tab id="one" title="Calendar">
+                <div class="tab-container">
+                    <p:schedule id="schedule"
+                                initialDate="#{centralizedCalendarMasterController.initialCalendarDate}"
+                                value="#{calendarModule.eventModel}"
+                                widgetVar="myschedule"
+                                timeZone="#{calendarModule.serverTimeZone}"
+                                clientTimeZone="#{calendarModule.serverTimeZone}"/>
+                </div>
+            </p:tab>
+
+            <p:tab id="two" title="Task">
+                <div class="tab-container">
+                    <p:panel styleClass="responsive-panel" header="Quick Task Add">
+                        <h:panelGroup id="AddQuickTask">
+                            <p:messages id="taskMessage" styleClass="task-message" closable="true">
+                                <p:autoUpdate/>
+                            </p:messages>
+                            <h:panelGrid columns="2" styleClass="task-grid">
+                                <h:outputText value="Subject"/>
+                                <p:inputText required="true" requiredMessage="Subject is required" value="#{activityMasterController.quickTask.subject1}"/>
+                                <h:outputText value="Customer"/>
+                                <p:selectOneMenu value="#{activityMasterController.quickTask.addressBook1ForAnActivity}" filter="true" filterMatchMode="contains">
+                                    <f:selectItems value="#{customerTableController.itemsAvailableSelectOne}" var="customerList"
+                                                   itemLabel="#{customerList.addressNumber.alphaName}"
+                                                   itemValue="#{customerList.CTNumber}"/>
+                                </p:selectOneMenu>
+                                <h:outputText value="Task Type"/>
+                                <p:selectOneMenu filter="true" filterMatchMode="contains" value="#{activityMasterController.quickTask.activityType}">
+                                    <f:selectItems value="#{udcRecordController.udcListByPCAndUDCAndSpecialHandling('01','AC','1')}" var="udc1"
+                                                   itemLabel="#{udc1.description}" itemValue="#{udc1}"/>
+                                </p:selectOneMenu>
+                                <h:outputText value="End Date"/>
+                                <p:calendar navigator="true" required="true" requiredMessage="End Date is required" pattern="MM/dd/yyyy" value="#{activityMasterController.quickTask.timeDateEnd}"/>
+                                <p:commandButton update="AddQuickTask, taskMessage" styleClass="rounded-button ui-button-success" value="Add Task" actionListener="#{activityMasterController.saveQuickTask}"/>
+                            </h:panelGrid>
+                        </h:panelGroup>
+                    </p:panel>
+
+                    <p:divider/>
+
+                    <p:panel styleClass="responsive-panel" header="Tasks">
+
+                        <h3><h:outputText value="Tasks"/><p:spacer/> <h:outputText value="(" style="color: red" /> <p:spacer/><h:outputText style="color: red" value="#{activityMasterController.numberOfOverdueTasks}"/> <h:outputText style="color: red" value=" Overdue)"/> </h3>
+                        <h:panelGrid columns="8" styleClass="ui-noborder">
+                            <p:commandButton immediate="true" icon="pi pi-plus"
+                                             action="#{uRLBean.encryptedLink('/calendar/activityMaster/Create.xhtml')}"
+                                             actionListener="#{activityMasterController.prepareCreate()}" value="Add Task"/>
+                            <p:spacer/><p:spacer/><p:spacer/><p:spacer/><p:spacer/><p:spacer/>
+                            <h:panelGrid columns="4" styleClass="ui-noborder">
+                                <h:outputText value="Show Tasks"/>
+                                <p:spacer/><p:spacer/>
+                                <p:selectOneMenu value="#{activityMasterController.showTasksFor}">
+                                    <f:selectItem itemValue="All" itemLabel="All"/>
+                                    <f:selectItem itemValue="Last7Days" itemLabel="Due Last 7 Days"/>
+                                    <f:selectItem itemValue="Next7Days" itemLabel="Due Next 7 Days"/>
+                                    <f:selectItem itemValue="DueTodayOC" itemLabel="Due today (Open and Closed)"/>
+                                    <f:selectItem itemValue="Open" itemLabel="Open"/>
+                                    <f:selectItem itemValue="Today" itemLabel="Overdue + Due Today (Open)"/>
+                                    <p:ajax update="datalist" event="itemSelect" listener="#{activityMasterController.filterTasks}"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                        </h:panelGrid>
+                        <h:panelGroup id="tasksCreate">
+                            <p:dataTable id="datalist" value="#{activityMasterController.taskItems}" var="item"
+                                         paginator="true" tableStyle="width:100%"
+                                         paginatorPosition="bottom"
+                                         reflow="true"
+                                         rowKey="#{item.id}"
+                                         rows="5" widgetVar="widgetItem"
+                                         rowsPerPageTemplate="5,10,20,30,40">
+                                <p:ajax event="rowSelectCheckbox" update="datalist"/>
+                                <p:ajax event="rowUnselectCheckbox" update="datalist"/>
+                                <p:column selectionMode="multiple"/>
+                                <p:column headerText="Completed">
+                                    <p:selectBooleanCheckbox disabled="true" value="#{item.completedBoolean}"/>
+                                </p:column>
+                                <p:column headerText="Subject">
+                                    <h:outputText value="#{item.subject}"/>
+                                </p:column>
+                                <p:column headerText="End date">
+                                    <h:outputText value="#{item.timeDateEnd}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Customer">
+                                    <h:outputText value="#{item.addressBook1ForAnActivity}"/>
+                                </p:column>
+                                <f:facet name="footer">
+                                    <p:commandButton styleClass="mr-2 mb-2" icon="pi pi-check"
+                                                     actionListener="#{activityMasterController.completeActivity}"
+                                                     update="datalist" value="Complete"/>
+                                    <p:commandButton styleClass="mr-2 mb-2" icon="pi pi-trash" id="delete"
+                                                     actionListener="#{activityMasterController.deleteActivity}"
+                                                     update="datalist" value="Delete">
+                                        <p:confirm type="popup" header="Confirmation" message="Do you want to delete this record?" icon="pi pi-info-circle"/>
+                                    </p:commandButton>
+                                </f:facet>
+                            </p:dataTable>
+                        </h:panelGroup>
+                    </p:panel>
+                </div>
+            </p:tab>
+        </p:tabView>
+    </p:sidebar>
+
+    <!-- ✅ Responsive Styling for PC & Mobile -->
+    <style>
+        /* Default (PC) */
+        .task-sidebar {
+            width: 750px !important;
+        }
+        .tab-container {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        .responsive-panel {
+            width: 700px;
+        }
+        .task-grid {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 10px;
+        }
+
+        /* 📱 Mobile Optimization */
+        @media (max-width: 768px) {
+            .task-sidebar {
+                width: 100% !important;
+            }
+            .tab-container {
+                overflow-x: auto;
+                max-width: 100%;
+            }
+            .responsive-panel {
+                width: 100% !important;
+            }
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hide body scroll when sidebar is open */
+        .no-scroll {
+            overflow: hidden;
+        }
+    </style>
+
+</h:form>
+
+
+
+</html>

@@ -1,0 +1,451 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+                template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title">Home</ui:define>
+
+    <ui:define name="content">
+        <h:form>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                .dashboard {
+                    display: grid;
+                    background: linear-gradient(135deg, #dbeafe, #f3f7fb); /* Subtle gradient */
+                    grid-template-columns: repeat(5, 1fr);
+                    gap: 15px;
+                    padding: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                }
+
+                .dashboard-item {
+                    background: linear-gradient(145deg, #f5faff, #e9f3fc); /* Soft gradient for the card */
+                    border: none;
+                    border-radius: 10px;
+                    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.05); /* Elevation effect */
+                    padding: 10px;
+                    text-align: center;
+                    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+                }
+
+                .dashboard-item:hover {
+                    transform: translateY(-10px); /* Lift the item slightly */
+                    background: linear-gradient(145deg, #e8f4fa, #dbeffe); /* Brighter gradient on hover */
+                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.1); /* Enhanced shadow */
+                }
+
+                .icon img {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                .icon {
+                    display: inline-block;
+                    margin-bottom: 10px;
+                    padding: 10px;
+                    background: linear-gradient(145deg, #e0f7fa, #d0ebf4); /* Pastel teal gradient */
+                    border-radius: 50%;
+                    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8),
+                    inset 0 -2px 4px rgba(0, 0, 0, 0.05); /* Inner glow effect */
+                }
+
+                h3 {
+                    font-size: 14px;
+                    font-weight: bold;
+                    color: #4a4a4a;
+                    margin: 15px 0 10px;
+                }
+
+                p {
+                    font-size: 14px;
+                    color: #666;
+                }
+                @media (max-width: 767px) {
+                    .dashboard {
+                        display: grid;
+                        background: linear-gradient(135deg, #dbeafe, #f3f7fb); /* Subtle gradient */
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 15px;
+                        padding: 20px;
+                        border-radius: 10px;
+                        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                    }
+                }
+            </style>
+
+            <h4><p:outputLabel
+                    rendered="#{empty loginView.enviromentSystemCode and not loginView.authenticatedUser.soperUserBoolean}"
+                    value="It looks like you don't belong to any role, Please contact the system administartor"/></h4>
+            <p:outputPanel id="dashboard" layout="block" styleClass="dashboard">
+
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/adminHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-admin-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('adminTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/adminHome.xhtml')}">
+                        <h3>Admin</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/addressBookHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/Address Book.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('addressBookTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/addressBookHome.xhtml')}">
+                        <h3>Address Book</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/accountPayableHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-payable-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('accountPayableTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/accountPayableHome.xhtml')}">
+                        <h3>Accounts Payable</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/accountReceivableHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-payment-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('accountReceivableTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/accountReceivableHome.xhtml')}">
+                        <h3> Account Receivable</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/generalAccountingHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-accounting-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('generalAccountingTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/generalAccountingHome.xhtml')}">
+                        <h3>General Accounting</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+
+
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/crmHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-monitoring-crm-64.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('crmTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/crmHome.xhtml')}">
+                        <h3>CRM</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/fundamentalsHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/Financial Management (1).png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('fundamentalsTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/fundamentalsHome.xhtml')}">
+                        <h3>Financial Management</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/inventoryHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-inventory-100 (2).png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('inventoryTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/inventoryHome.xhtml')}">
+                        <h3>Inventory Management</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/warehouseHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-inventory-100 (1).png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('wareHouseTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/warehouseHome.xhtml')}">
+                        <h3>Warehouse Management</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/requisitionHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-purchase-requisition-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('requisitionTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/requisitionHome.xhtml')}">
+                        <h3> Requisition</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/procurementHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-procurement-service-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('procurementTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/procurementHome.xhtml')}">
+                        <h3>Procurement</h3>
+                    </p:commandLink>
+
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/salesorderHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-sales-80.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('salesorderTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/salesorderHome.xhtml')}"
+                                   process="@form"
+                    >
+                        <h3>Sales Order Management</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/transportationHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-truck-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('transportationTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/transportationHome.xhtml')}">
+                        <h3>Transportation Management</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/hrHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-human-capital-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('hrTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/hrHome.xhtml')}">
+                        <h3>Human Resource Management</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/payrollHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-payment-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('payrollTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/payrollHome.xhtml')}">
+                        <h3>Payroll</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+
+
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/multiCurrencyHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-exchange-58.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('multiCurrencyTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/multiCurrencyHome.xhtml')}">
+                        <h3>Multi Currency</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/calendar/activityHomePage.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-calendar-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('calendarTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/calendar/activityHomePage.xhtml')}">
+                        <h3>Calendar</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/taxHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-tax-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('taxTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/taxHome.xhtml')}">
+                        <h3>Tax processing</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+
+
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/operatingParametersHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-gears-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('operatingParametersTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/operatingParametersHome.xhtml')}">
+                        <h3>Operating Parameter</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/productDataHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-gears-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('productDataTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/productDataHome.xhtml')}">
+                        <h3>Product Data</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/workOrdersHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-gears-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('workOrdersTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/workOrdersHome.xhtml')}">
+                        <h3>Work Orders</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/shopFloorHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-gears-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('shopFloorTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/shopFloorHome.xhtml')}">
+                        <h3>Shop Floor</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{false and linkLabelRelationController.renderLink('/productCostMfgHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-gears-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('productCostMfgTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/productCostMfgHome.xhtml')}">
+                        <h3>Manufacturing Product Cost</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/supplierHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-self-service-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('supplierSelfServiceTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/supplierHome.xhtml')}">
+                        <h3>Supplier Self-Service</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/employeeHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-profile-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+
+                    </div>
+                    <br/>
+
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('employeeTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/employeeHome.xhtml')}">
+                        <h3>Employee Self-Service</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+                <p:outputPanel layout="block" styleClass="dashboard-item"
+                               rendered="#{linkLabelRelationController.renderLink('/reportingHome.xhtml')}">
+                    <div class="icon">
+                        <p:graphicImage name="images/icons8-report-100.png" library="mirage-layout"
+                                        style="vertical-align: middle;"/>
+                    </div>
+                    <br/>
+                    <p:commandLink actionListener="#{loginView.setLattestSystemCode('reportingTemplate')}"
+                                   action="#{uRLBean.encryptedLink('/reportingHome.xhtml')}">
+                        <h3>Reports</h3>
+                    </p:commandLink>
+                </p:outputPanel>
+            </p:outputPanel>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

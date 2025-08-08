@@ -1,0 +1,72 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pm="http://primefaces.org/mirage">
+
+
+    <div class="layout-sidebar">
+        <div class="sidebar-logo">
+            <a href="#" class="sidebar-pin" title="Toggle Menu">
+                <i class="pi pi-unlock"/>
+            </a>
+            <a href="/assetHome.xhtml">
+                <p:graphicImage name="images/gg.png" library="mirage-layout" width="100" height="100"/>
+                <span><strong>Asset Management</strong></span>
+            </a>
+
+        </div>
+        <div class="layout-search-container">
+            <!-- Search Form -->
+            <h:form id="searchForm" prependId="false">
+                <p:inputText id="searchInput" placeholder="Search..."
+                             styleClass="ui-inputtext" onkeyup="filterMenu()"/>
+                <p:commandButton icon="pi pi-search" styleClass="ui-button-secondary" onclick="return false;"/>
+            </h:form>
+        </div>
+        <div class="layout-menu-container">
+            <h:form id="menuform">
+                <p:panelMenu styleClass="layout-menu" statefulGlobal="true">
+
+                    <p:submenu class="layout-menu-container" label="Process"
+                               >
+                        <p:menuitem value="General Audit Log" outcome="/demo/generalAuditLog/List.xhtml"/>
+                        <p:menuitem value="Asset Balance" outcome="/demo/assetAccountBalancesFile/List.xhtml"/>
+                        
+
+                    </p:submenu>
+
+                    <p:submenu label="Operations"
+                               >
+                        <p:menuitem value="Master Information" outcome="/demo/assetMasterFile/List.xhtml"/>
+                    </p:submenu>
+
+                    <p:submenu label="Setting Ups"
+                               >
+                        <p:menuitem value="Depreciation Rule" outcome="/demo/depreciationRules/List.xhtml"/>
+                    </p:submenu>
+
+                </p:panelMenu>
+                <pm:menu>
+                </pm:menu>
+            </h:form>
+        </div>
+    </div>
+    <script>
+        function filterMenu() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            const menuItems = document.querySelectorAll('.ui-menuitem-link');
+
+            menuItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchInput)) {
+                    item.parentElement.style.display = ''; // Show the item
+                } else {
+                    item.parentElement.style.display = 'none'; // Hide the item
+                }
+            });
+        }
+    </script>
+</ui:composition>

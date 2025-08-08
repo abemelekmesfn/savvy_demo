@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="DepreciationFormulasViewDlg" widgetVar="DepreciationFormulasViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewDepreciationFormulasTitle}">
+            <h:form id="DepreciationFormulasViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{depreciationFormulasController.selected != null}">
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_id}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.id}" title="#{bundle.ViewDepreciationFormulasTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_formulaId}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.formulaId}" title="#{bundle.ViewDepreciationFormulasTitle_formulaId}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_description}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.description}" title="#{bundle.ViewDepreciationFormulasTitle_description}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_description2}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.description2}" title="#{bundle.ViewDepreciationFormulasTitle_description2}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_columnHeading1}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.columnHeading1}" title="#{bundle.ViewDepreciationFormulasTitle_columnHeading1}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_columnHeading2}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.columnHeading2}" title="#{bundle.ViewDepreciationFormulasTitle_columnHeading2}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_formula}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.formula}" title="#{bundle.ViewDepreciationFormulasTitle_formula}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_decimalPositions}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.decimalPositions}" title="#{bundle.ViewDepreciationFormulasTitle_decimalPositions}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_depreciationFormulaAmount}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.depreciationFormulaAmount}" title="#{bundle.ViewDepreciationFormulasTitle_depreciationFormulaAmount}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_dataItemGlossary}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.dataItemGlossary}" title="#{bundle.ViewDepreciationFormulasTitle_dataItemGlossary}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_dateLastChanged}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.dateLastChanged}" title="#{bundle.ViewDepreciationFormulasTitle_dateLastChanged}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_editDisable}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.editDisable}" title="#{bundle.ViewDepreciationFormulasTitle_editDisable}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_userId}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.userId}" title="#{bundle.ViewDepreciationFormulasTitle_userId}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_programId}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.programId}" title="#{bundle.ViewDepreciationFormulasTitle_programId}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_dateUpdated}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.dateUpdated}" title="#{bundle.ViewDepreciationFormulasTitle_dateUpdated}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_workStationId}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.workStationId}" title="#{bundle.ViewDepreciationFormulasTitle_workStationId}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_timeLastUpdated}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.timeLastUpdated}" title="#{bundle.ViewDepreciationFormulasTitle_timeLastUpdated}">
+                            <f:convertDateTime pattern="HH:mm:ss" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_editCode}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.editCode}" title="#{bundle.ViewDepreciationFormulasTitle_editCode}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationFormulasLabel_digitPrecision}"/>
+                        <h:outputText value="#{depreciationFormulasController.selected.digitPrecision}" title="#{bundle.ViewDepreciationFormulasTitle_digitPrecision}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="DepreciationFormulasViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

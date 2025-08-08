@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="GeneralAuditLogViewDlg" widgetVar="GeneralAuditLogViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewGeneralAuditLogTitle}">
+            <h:form id="GeneralAuditLogViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{generalAuditLogController.selected != null}">
+                        <h:outputText value="#{bundle.ViewGeneralAuditLogLabel_id}"/>
+                        <h:outputText value="#{generalAuditLogController.selected.id}" title="#{bundle.ViewGeneralAuditLogTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewGeneralAuditLogLabel_tableNames}"/>
+                        <h:outputText value="#{generalAuditLogController.selected.tableNames}" title="#{bundle.ViewGeneralAuditLogTitle_tableNames}"/>
+                        <h:outputText value="#{bundle.ViewGeneralAuditLogLabel_recordId}"/>
+                        <h:outputText value="#{generalAuditLogController.selected.recordId}" title="#{bundle.ViewGeneralAuditLogTitle_recordId}"/>
+                        <h:outputText value="#{bundle.ViewGeneralAuditLogLabel_actionType}"/>
+                        <h:outputText value="#{generalAuditLogController.selected.actionType}" title="#{bundle.ViewGeneralAuditLogTitle_actionType}"/>
+                        <h:outputText value="#{bundle.ViewGeneralAuditLogLabel_rowSnapshot}"/>
+                        <h:outputText value="#{generalAuditLogController.selected.rowSnapshot}" title="#{bundle.ViewGeneralAuditLogTitle_rowSnapshot}"/>
+                        <h:outputText value="#{bundle.ViewGeneralAuditLogLabel_changedBy}"/>
+                        <h:outputText value="#{generalAuditLogController.selected.changedBy}" title="#{bundle.ViewGeneralAuditLogTitle_changedBy}"/>
+                        <h:outputText value="#{bundle.ViewGeneralAuditLogLabel_changedAt}"/>
+                        <h:outputText value="#{generalAuditLogController.selected.changedAt}" title="#{bundle.ViewGeneralAuditLogTitle_changedAt}">
+                            <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                        </h:outputText>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="GeneralAuditLogViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

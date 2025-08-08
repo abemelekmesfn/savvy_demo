@@ -1,0 +1,409 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pm="http://primefaces.org/mirage"
+        xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+        xmlns:f="http://java.sun.com/jsf/core">
+
+
+    <style>
+
+
+        .reminder {
+            width: 250px;
+            background-color: #e8f1f8;
+            padding: 100px;
+            border: 1px solid #d0d7de;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .reminder-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .reminder-count {
+            font-weight: bold;
+        }
+
+        .dismiss-all {
+            font-size: 12px;
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .reminder-item {
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #d0d7de;
+        }
+
+        .reminder-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .subject {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .time-range {
+            color: #555;
+        }
+
+        .meeting-link {
+            color: #0066cc;
+            font-size: 12px;
+            text-decoration: none;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .time-left {
+            color: #888;
+            font-size: 12px;
+            align-self: flex-end;
+        }
+
+        .reminder-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .reminder-timing {
+            font-size: 12px;
+            padding: 2px;
+        }
+
+        .dismiss, .snooze {
+            font-size: 12px;
+            padding: 5px 10px;
+            border: none;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .dismiss:hover, .snooze:hover {
+            background-color: #d0d0d0;
+        }
+
+        .show-more {
+            display: block;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #0066cc;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .dropbutton {
+            background-color: #f1f1f1;
+            color: black;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            text-align: left;
+            font-size: small;
+        }
+
+        .dropbutton2 {
+            background-color: #f1f1f1;
+            color: black;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            text-align: left;
+            font-size: small;
+
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            place-content: stretch;
+            background-color: #f1f1f1;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            text-align: left;
+            font-size: small;
+        }
+
+
+        .dropdown-content2 {
+            display: none;
+            position: relative;
+            place-content: stretch;
+            background-color: #f1f1f1;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            text-align: left;
+            font-size: small;
+        }
+
+        .dropdown:hover .dropdown-content {
+            font-size: small;
+            font-weight: bold;
+            display: block;
+        }
+
+        .dropdown2:hover .dropdown-content2 {
+            font-size: small;
+            font-weight: bold;
+            display: block;
+        }
+
+        .dropdown:hover .dropbutton {
+            font-size: small;
+            background-color: #f1f1f1;
+        }
+
+        .dropdown2:hover .dropbutton2 {
+            font-size: small;
+            background-color: #f1f1f1;
+        }
+
+        .subMenuStyle {
+            text-align: left;
+            font-size: small;
+            width: fit-content;
+            align-items: flex-end;
+            background-color: #ccccff;
+        }
+
+        .no-border-submenu .ui-menu-child {
+            border: none;
+        }
+
+        .topbar-icon pi pi-bell .badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            padding: 5px 10px;
+            border-radius: 50%;
+            background: red;
+            color: white;
+        }
+
+        .dialog-container {
+            display: none;
+            position: fixed;
+            top: 335px;
+            left: 1450px;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 450px;
+            max-width: 90%;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        .dialog-container.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .dialog-header {
+            background-color: #2a6ebd; /* Blue color for header */
+            color: white; /* White text */
+            padding: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Close button styling */
+        .close-button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close-button:hover {
+            color: #d4d4d4;
+        }
+
+        .dialog-container {
+            position: fixed; /* Ensures the dialog stays in place relative to the viewport */
+            top: 32%; /* Center vertically */
+            left: 83%; /* Center horizontally */
+            transform: translate(-50%, -50%); /* Offset by half the height and width to center */
+            z-index: 1000; /* Ensure it appears above other elements */
+            width: 90%; /* Optional: Adjust width to fit the screen */
+            max-width: 500px; /* Optional: Maximum width for responsiveness */
+            background-color: #fff; /* Background color */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add some shadow for a popup effect */
+            border-radius: 8px; /* Optional: Rounded corners */
+            overflow: hidden; /* Prevent content overflow */
+        }
+
+        /* Notification items styling */
+        .dialog-content .menu-text {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .dialog-content .menu-text:last-child {
+            border-bottom: none;
+        }
+
+        /* Link styling within notifications */
+        .dialog-content .card p {
+            margin: 0;
+            font-weight: bold;
+            color: #004085;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .dialog-content .card p:hover {
+            color: #0056b3;
+        }
+
+        /* Divider styling */
+        /*.dialog-content p:divider {*/
+        /*    margin: 10px 0;*/
+        /*    height: 1px;*/
+        /*    background-color: #e0e0e0;*/
+        /*}*/
+
+        .notification-list {
+            max-height: 500px; /* Adjust the height as needed */
+            overflow-y: auto;
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+        }
+    </style>
+
+
+
+    <div class="loading-container" id="loadingContainer">
+        <div class="loading-icon"></div>
+    </div>
+
+    <div class="layout-topbar">
+        <div class="layout-topbar-wrapper">
+            <div class="layout-topbar-left">
+                <div class="layout-topbar-logo-wrapper">
+                    <a href="dashboard.xhtml" class="layout-topbar-logo">
+                        <p:graphicImage name="images/gg.png" library="mirage-layout"/>
+                        <span class="app-name">Savvy ERP</span>
+                    </a>
+                </div>
+                <a href="#" class="sidebar-menu-button">
+                    <i class="pi pi-bars"/>
+                </a>
+                <a href="#" class="megamenu-mobile-button">
+                    <i class="pi pi-align-right megamenu-icon"/>
+                </a>
+                <a href="#" class="topbar-menu-mobile-button">
+                    <i class="pi pi-ellipsis-v"/>
+                </a>
+                <h:form id="HomeForm">
+                    <h:panelGrid styleClass="ui-noborder" columns="3" cellpadding="5" cellspacing="1">
+                        <h:panelGroup>
+                            <p:spacer width="50px"/>
+                            <p:commandButton action="/assetHome.xhtml?faces-redirect=true"
+                                             id="home" value="Home" icon="pi pi-home" styleClass="ui-button-outlined"/>
+
+
+                            <style>
+                                .panel {
+                                    border: none;
+                                    background-color: transparent;
+                                }
+
+                                .table-borderless {
+                                    border: none;
+                                    background-color: transparent;
+                                }
+
+                                .table-borderless td, .table-borderless th {
+                                    border: none;
+                                }
+                            </style>
+                        </h:panelGroup>
+                        <h:panelGroup>
+                            <p:commandButton id="env" value="Environment" icon="pi pi-angle-down"
+                                             styleClass="ui-button-outlined"/>
+                            <p:tieredMenu overlay="true" trigger="env" my="left top" at="left bottom"
+                                          style="width:300px" widgetVar="tieredMenuBar1"
+                                          styleClass="custom-tiered-menu">
+
+                            </p:tieredMenu>
+                        </h:panelGroup>
+
+
+                    </h:panelGrid>
+                </h:form>
+            </div>
+
+
+            <div style="width: 440px; display: none;" class="dialog-container" id="notificationDialog">
+                <!-- Dialog Header with Better Contrast -->
+                <div class="dialog-header" onmousedown="startDrag(event)"
+                     style="display: flex; justify-content: space-between; align-items: center; padding: 8px; background-color: #333; color: #fff; border-bottom: 1px solid #444;">
+                    <h:form id="reminderSizeForm">
+                        <span style="font-weight: bold; font-size: 15px;">Reminders </span>
+
+
+                    </h:form>
+                    <button class="close-button" onclick="closeDialog()"
+                            style="border: none; background: none; font-size: 18px; color: #fff; cursor: pointer;">
+                    </button>
+                </div>
+
+                <!-- Scrollable Content Area with Compact Layout -->
+                <div class="dialog-content" id="dialogContent"
+                     style="max-height: 400px; overflow-y: auto; padding: 8px;">
+
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+
+    <script type="text/javascript">
+        function disableBackAndForward() {
+            history.pushState(null, null, location.href);
+            window.onpopstate = function () {
+                history.go(1);
+            };
+        }
+    </script>
+</ui:composition>

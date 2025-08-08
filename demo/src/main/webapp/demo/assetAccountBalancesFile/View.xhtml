@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="AssetAccountBalancesFileViewDlg" widgetVar="AssetAccountBalancesFileViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewAssetAccountBalancesFileTitle}">
+            <h:form id="AssetAccountBalancesFileViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{assetAccountBalancesFileController.selected != null}">
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_id}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.id}" title="#{bundle.ViewAssetAccountBalancesFileTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_accountId}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.accountId}" title="#{bundle.ViewAssetAccountBalancesFileTitle_accountId}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_century}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.century}" title="#{bundle.ViewAssetAccountBalancesFileTitle_century}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_fiscalYear}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.fiscalYear}" title="#{bundle.ViewAssetAccountBalancesFileTitle_fiscalYear}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_fiscalQuarter}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.fiscalQuarter}" title="#{bundle.ViewAssetAccountBalancesFileTitle_fiscalQuarter}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_ledgerTypes}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.ledgerTypes}" title="#{bundle.ViewAssetAccountBalancesFileTitle_ledgerTypes}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_subledgerGL}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.subledgerGL}" title="#{bundle.ViewAssetAccountBalancesFileTitle_subledgerGL}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_company}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.company}" title="#{bundle.ViewAssetAccountBalancesFileTitle_company}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountBeginningBalancePyeForward}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountBeginningBalancePyeForward}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountBeginningBalancePyeForward}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting01}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting01}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting01}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting02}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting02}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting02}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting03}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting03}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting03}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting04}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting04}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting04}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting05}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting05}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting05}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting06}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting06}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting06}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting07}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting07}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting07}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting08}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting08}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting08}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting09}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting09}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting09}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting10}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting10}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting10}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting11}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting11}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting11}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting12}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting12}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting12}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting13}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting13}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting13}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountNetPosting14}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountNetPosting14}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountNetPosting14}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountPriorYearNetPostings}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountPriorYearNetPostings}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountPriorYearNetPostings}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountWeekToDate}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountWeekToDate}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountWeekToDate}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountOriginalBeginningBudget}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountOriginalBeginningBudget}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountOriginalBeginningBudget}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountMemoBudgetChanges}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountMemoBudgetChanges}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountMemoBudgetChanges}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_percentComplete}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.percentComplete}" title="#{bundle.ViewAssetAccountBalancesFileTitle_percentComplete}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_amountMemoCommitmentChanges}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.amountMemoCommitmentChanges}" title="#{bundle.ViewAssetAccountBalancesFileTitle_amountMemoCommitmentChanges}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_budgetRequested}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.budgetRequested}" title="#{bundle.ViewAssetAccountBalancesFileTitle_budgetRequested}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_budgetApproved}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.budgetApproved}" title="#{bundle.ViewAssetAccountBalancesFileTitle_budgetApproved}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_businessUnit}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.businessUnit}" title="#{bundle.ViewAssetAccountBalancesFileTitle_businessUnit}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_objectAccount}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.objectAccount}" title="#{bundle.ViewAssetAccountBalancesFileTitle_objectAccount}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_subsidiary}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.subsidiary}" title="#{bundle.ViewAssetAccountBalancesFileTitle_subsidiary}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_lifeMonths}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.lifeMonths}" title="#{bundle.ViewAssetAccountBalancesFileTitle_lifeMonths}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_depreciationMethod}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.depreciationMethod}" title="#{bundle.ViewAssetAccountBalancesFileTitle_depreciationMethod}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_depreciationInformation}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.depreciationInformation}" title="#{bundle.ViewAssetAccountBalancesFileTitle_depreciationInformation}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_methodPercentage}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.methodPercentage}" title="#{bundle.ViewAssetAccountBalancesFileTitle_methodPercentage}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_computationMethod}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.computationMethod}" title="#{bundle.ViewAssetAccountBalancesFileTitle_computationMethod}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_dateDepreciationStarted}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.dateDepreciationStarted}" title="#{bundle.ViewAssetAccountBalancesFileTitle_dateDepreciationStarted}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_userId}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.userId}" title="#{bundle.ViewAssetAccountBalancesFileTitle_userId}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_dateLastChanged}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.dateLastChanged}" title="#{bundle.ViewAssetAccountBalancesFileTitle_dateLastChanged}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_programId}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.programId}" title="#{bundle.ViewAssetAccountBalancesFileTitle_programId}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_subledgerType}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.subledgerType}" title="#{bundle.ViewAssetAccountBalancesFileTitle_subledgerType}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_currencyCodeFrom}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.currencyCodeFrom}" title="#{bundle.ViewAssetAccountBalancesFileTitle_currencyCodeFrom}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_dateUpdated}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.dateUpdated}" title="#{bundle.ViewAssetAccountBalancesFileTitle_dateUpdated}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_workStationId}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.workStationId}" title="#{bundle.ViewAssetAccountBalancesFileTitle_workStationId}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_timeLastUpdated}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.timeLastUpdated}" title="#{bundle.ViewAssetAccountBalancesFileTitle_timeLastUpdated}">
+                            <f:convertDateTime pattern="HH:mm:ss" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_assetAccountType}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.assetAccountType}" title="#{bundle.ViewAssetAccountBalancesFileTitle_assetAccountType}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_depreciationCalculationFlag}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.depreciationCalculationFlag}" title="#{bundle.ViewAssetAccountBalancesFileTitle_depreciationCalculationFlag}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_costBalanceCrossReference}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.costBalanceCrossReference}" title="#{bundle.ViewAssetAccountBalancesFileTitle_costBalanceCrossReference}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_assetItemNumber}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.assetItemNumber}" title="#{bundle.ViewAssetAccountBalancesFileTitle_assetItemNumber}"/>
+                        <h:outputText value="#{bundle.ViewAssetAccountBalancesFileLabel_scheduleNoMethod}"/>
+                        <h:outputText value="#{assetAccountBalancesFileController.selected.scheduleNoMethod}" title="#{bundle.ViewAssetAccountBalancesFileTitle_scheduleNoMethod}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="AssetAccountBalancesFileViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

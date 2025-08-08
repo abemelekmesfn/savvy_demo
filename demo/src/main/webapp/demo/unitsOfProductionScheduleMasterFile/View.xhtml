@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="UnitsOfProductionScheduleMasterFileViewDlg" widgetVar="UnitsOfProductionScheduleMasterFileViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle}">
+            <h:form id="UnitsOfProductionScheduleMasterFileViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{unitsOfProductionScheduleMasterFileController.selected != null}">
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_id}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.id}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_scheduleNoMethod}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.scheduleNoMethod}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_scheduleNoMethod}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_description}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.description}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_description}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_unitsCurrentMonthProduction}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.unitsCurrentMonthProduction}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_unitsCurrentMonthProduction}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_unitsProducedPriorYear}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.unitsProducedPriorYear}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_unitsProducedPriorYear}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_unitsProducedYearToDate}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.unitsProducedYearToDate}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_unitsProducedYearToDate}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_unitsTotal}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.unitsTotal}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_unitsTotal}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_amountPriorYearRevisions}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.amountPriorYearRevisions}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_amountPriorYearRevisions}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_currentYearRevisions}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.currentYearRevisions}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_currentYearRevisions}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_dateLastChanged}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.dateLastChanged}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_dateLastChanged}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_userId}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.userId}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_userId}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_programId}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.programId}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_programId}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_workStationId}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.workStationId}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_workStationId}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_timeLastUpdated}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.timeLastUpdated}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_timeLastUpdated}">
+                            <f:convertDateTime pattern="HH:mm:ss" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_ledgerTypes}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.ledgerTypes}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_ledgerTypes}"/>
+                        <h:outputText value="#{bundle.ViewUnitsOfProductionScheduleMasterFileLabel_unitOfMeasure}"/>
+                        <h:outputText value="#{unitsOfProductionScheduleMasterFileController.selected.unitOfMeasure}" title="#{bundle.ViewUnitsOfProductionScheduleMasterFileTitle_unitOfMeasure}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="UnitsOfProductionScheduleMasterFileViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="DepreciationRulesViewDlg" widgetVar="DepreciationRulesViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewDepreciationRulesTitle}">
+            <h:form id="DepreciationRulesViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{depreciationRulesController.selected != null}">
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_id}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.id}" title="#{bundle.ViewDepreciationRulesTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_depreciationMethodUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.depreciationMethodUdc}" title="#{bundle.ViewDepreciationRulesTitle_depreciationMethodUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_lifeMonths}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.lifeMonths}" title="#{bundle.ViewDepreciationRulesTitle_lifeMonths}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_depreciationInformationUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.depreciationInformationUdc}" title="#{bundle.ViewDepreciationRulesTitle_depreciationInformationUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_computationMethodUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.computationMethodUdc}" title="#{bundle.ViewDepreciationRulesTitle_computationMethodUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_dateFrom}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.dateFrom}" title="#{bundle.ViewDepreciationRulesTitle_dateFrom}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_dateThru}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.dateThru}" title="#{bundle.ViewDepreciationRulesTitle_dateThru}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_dateBeginningEffective}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.dateBeginningEffective}" title="#{bundle.ViewDepreciationRulesTitle_dateBeginningEffective}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_dateEndingEffective}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.dateEndingEffective}" title="#{bundle.ViewDepreciationRulesTitle_dateEndingEffective}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_depreciationBusinessUnitUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.depreciationBusinessUnitUdc}" title="#{bundle.ViewDepreciationRulesTitle_depreciationBusinessUnitUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_fiscalDatePatternUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.fiscalDatePatternUdc}" title="#{bundle.ViewDepreciationRulesTitle_fiscalDatePatternUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_description}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.description}" title="#{bundle.ViewDepreciationRulesTitle_description}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_firstYearSpreadConventionUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.firstYearSpreadConventionUdc}" title="#{bundle.ViewDepreciationRulesTitle_firstYearSpreadConventionUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_lifeYearReferenceConventionUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.lifeYearReferenceConventionUdc}" title="#{bundle.ViewDepreciationRulesTitle_lifeYearReferenceConventionUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_lastYearSpreadConventionUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.lastYearSpreadConventionUdc}" title="#{bundle.ViewDepreciationRulesTitle_lastYearSpreadConventionUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_disposalConventionUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.disposalConventionUdc}" title="#{bundle.ViewDepreciationRulesTitle_disposalConventionUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_overUnderAllowedUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.overUnderAllowedUdc}" title="#{bundle.ViewDepreciationRulesTitle_overUnderAllowedUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_negativeAllowedUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.negativeAllowedUdc}" title="#{bundle.ViewDepreciationRulesTitle_negativeAllowedUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_secondaryAcctConventionUdc}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.secondaryAcctConventionUdc}" title="#{bundle.ViewDepreciationRulesTitle_secondaryAcctConventionUdc}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_depreciationCalculationFlag}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.depreciationCalculationFlag}" title="#{bundle.ViewDepreciationRulesTitle_depreciationCalculationFlag}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_editDisable}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.editDisable}" title="#{bundle.ViewDepreciationRulesTitle_editDisable}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_dateLastChanged}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.dateLastChanged}" title="#{bundle.ViewDepreciationRulesTitle_dateLastChanged}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_userId}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.userId}" title="#{bundle.ViewDepreciationRulesTitle_userId}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_programId}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.programId}" title="#{bundle.ViewDepreciationRulesTitle_programId}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_dateUpdated}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.dateUpdated}" title="#{bundle.ViewDepreciationRulesTitle_dateUpdated}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_workStationId}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.workStationId}" title="#{bundle.ViewDepreciationRulesTitle_workStationId}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationRulesLabel_timeLastUpdated}"/>
+                        <h:outputText value="#{depreciationRulesController.selected.timeLastUpdated}" title="#{bundle.ViewDepreciationRulesTitle_timeLastUpdated}">
+                            <f:convertDateTime pattern="HH:mm:ss" />
+                        </h:outputText>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="DepreciationRulesViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

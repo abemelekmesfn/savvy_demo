@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="DefaultAccountingConstantsViewDlg" widgetVar="DefaultAccountingConstantsViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewDefaultAccountingConstantsTitle}">
+            <h:form id="DefaultAccountingConstantsViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{defaultAccountingConstantsController.selected != null}">
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_id}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.id}" title="#{bundle.ViewDefaultAccountingConstantsTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_company}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.company}" title="#{bundle.ViewDefaultAccountingConstantsTitle_company}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_assetCostObjectAccount}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.assetCostObjectAccount}" title="#{bundle.ViewDefaultAccountingConstantsTitle_assetCostObjectAccount}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_assetAccSubsidiaryDefualt}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.assetAccSubsidiaryDefualt}" title="#{bundle.ViewDefaultAccountingConstantsTitle_assetAccSubsidiaryDefualt}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_majorAccClassUdc}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.majorAccClassUdc}" title="#{bundle.ViewDefaultAccountingConstantsTitle_majorAccClassUdc}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_majorEquipmentClassUdc}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.majorEquipmentClassUdc}" title="#{bundle.ViewDefaultAccountingConstantsTitle_majorEquipmentClassUdc}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_accumulatedDepAccBu}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.accumulatedDepAccBu}" title="#{bundle.ViewDefaultAccountingConstantsTitle_accumulatedDepAccBu}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_accumulatedDepObjectAcc}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.accumulatedDepObjectAcc}" title="#{bundle.ViewDefaultAccountingConstantsTitle_accumulatedDepObjectAcc}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_accumulatedDepSubsidiary}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.accumulatedDepSubsidiary}" title="#{bundle.ViewDefaultAccountingConstantsTitle_accumulatedDepSubsidiary}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_depExpenseAccBu}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.depExpenseAccBu}" title="#{bundle.ViewDefaultAccountingConstantsTitle_depExpenseAccBu}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_depExpenseObjectAcc}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.depExpenseObjectAcc}" title="#{bundle.ViewDefaultAccountingConstantsTitle_depExpenseObjectAcc}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_depExpenseSubsidiary}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.depExpenseSubsidiary}" title="#{bundle.ViewDefaultAccountingConstantsTitle_depExpenseSubsidiary}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_assetRevenueAccBu}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.assetRevenueAccBu}" title="#{bundle.ViewDefaultAccountingConstantsTitle_assetRevenueAccBu}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_assetRevenueObjectAcc}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.assetRevenueObjectAcc}" title="#{bundle.ViewDefaultAccountingConstantsTitle_assetRevenueObjectAcc}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_assetRevenueSubsidiary}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.assetRevenueSubsidiary}" title="#{bundle.ViewDefaultAccountingConstantsTitle_assetRevenueSubsidiary}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_subledgerGl}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.subledgerGl}" title="#{bundle.ViewDefaultAccountingConstantsTitle_subledgerGl}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_subledgerType}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.subledgerType}" title="#{bundle.ViewDefaultAccountingConstantsTitle_subledgerType}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_subledgerDerivationFlag}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.subledgerDerivationFlag}" title="#{bundle.ViewDefaultAccountingConstantsTitle_subledgerDerivationFlag}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_dateEffectiveFrom}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.dateEffectiveFrom}" title="#{bundle.ViewDefaultAccountingConstantsTitle_dateEffectiveFrom}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_dateEffectiveThru}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.dateEffectiveThru}" title="#{bundle.ViewDefaultAccountingConstantsTitle_dateEffectiveThru}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_dateLastUpdated}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.dateLastUpdated}" title="#{bundle.ViewDefaultAccountingConstantsTitle_dateLastUpdated}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_timeLastUpdated}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.timeLastUpdated}" title="#{bundle.ViewDefaultAccountingConstantsTitle_timeLastUpdated}">
+                            <f:convertDateTime pattern="HH:mm:ss" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_userId}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.userId}" title="#{bundle.ViewDefaultAccountingConstantsTitle_userId}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_programId}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.programId}" title="#{bundle.ViewDefaultAccountingConstantsTitle_programId}"/>
+                        <h:outputText value="#{bundle.ViewDefaultAccountingConstantsLabel_workstationId}"/>
+                        <h:outputText value="#{defaultAccountingConstantsController.selected.workstationId}" title="#{bundle.ViewDefaultAccountingConstantsTitle_workstationId}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="DefaultAccountingConstantsViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

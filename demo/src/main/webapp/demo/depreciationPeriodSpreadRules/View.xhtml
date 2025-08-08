@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="DepreciationPeriodSpreadRulesViewDlg" widgetVar="DepreciationPeriodSpreadRulesViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewDepreciationPeriodSpreadRulesTitle}">
+            <h:form id="DepreciationPeriodSpreadRulesViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{depreciationPeriodSpreadRulesController.selected != null}">
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_id}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.id}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_spreadPatternReference}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.spreadPatternReference}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_spreadPatternReference}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_description}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.description}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_description}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod01}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod01}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod01}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod02}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod02}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod02}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod03}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod03}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod03}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod04}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod04}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod04}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod05}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod05}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod05}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod06}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod06}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod06}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod07}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod07}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod07}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod08}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod08}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod08}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod09}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod09}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod09}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod10}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod10}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod10}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod11}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod11}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod11}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod12}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod12}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod12}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod13}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod13}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod13}"/>
+                        <h:outputText value="#{bundle.ViewDepreciationPeriodSpreadRulesLabel_percentagePeriod14}"/>
+                        <h:outputText value="#{depreciationPeriodSpreadRulesController.selected.percentagePeriod14}" title="#{bundle.ViewDepreciationPeriodSpreadRulesTitle_percentagePeriod14}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="DepreciationPeriodSpreadRulesViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="RevaluationIndexViewDlg" widgetVar="RevaluationIndexViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewRevaluationIndexTitle}">
+            <h:form id="RevaluationIndexViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{revaluationIndexController.selected != null}">
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_id}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.id}" title="#{bundle.ViewRevaluationIndexTitle_id}"/>
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_dateBeginningEffective}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.dateBeginningEffective}" title="#{bundle.ViewRevaluationIndexTitle_dateBeginningEffective}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_rateFactor}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.rateFactor}" title="#{bundle.ViewRevaluationIndexTitle_rateFactor}"/>
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_userId}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.userId}" title="#{bundle.ViewRevaluationIndexTitle_userId}"/>
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_dateLastChanged}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.dateLastChanged}" title="#{bundle.ViewRevaluationIndexTitle_dateLastChanged}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_programId}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.programId}" title="#{bundle.ViewRevaluationIndexTitle_programId}"/>
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_businessUnit}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.businessUnit}" title="#{bundle.ViewRevaluationIndexTitle_businessUnit}"/>
+                        <h:outputText value="#{bundle.ViewRevaluationIndexLabel_revaluationCode}"/>
+                        <h:outputText value="#{revaluationIndexController.selected.revaluationCode}" title="#{bundle.ViewRevaluationIndexTitle_revaluationCode}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="RevaluationIndexViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>
